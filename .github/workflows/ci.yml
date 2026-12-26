@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nimbase/setup-nim-action@main
+        with:
+          nim-version: "2.2.12"
+          homebrew-nim: "false"
+      - name: Run tests
+        run: nimble test
+      - name: Build example
+        run: nim c --path:src examples/model_info.nim
