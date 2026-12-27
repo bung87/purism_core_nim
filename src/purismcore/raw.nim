@@ -9,7 +9,7 @@ import std/os
 
 const
   WrapperDir = currentSourcePath().parentDir() / "wrapper"
-  BundleHeader = WrapperDir / "PurismCoreBundle.h"
+  BundleHeader = WrapperDir / "purismcore_nim.h"
 
 when defined(purismAbi5):
   {.passC: "-DPSM_COMPAT_VERSION=0x05010000L".}
